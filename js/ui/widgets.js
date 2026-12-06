@@ -148,7 +148,7 @@ export function pickCards(cards, opts = {}) {
       });
       grid.appendChild(w);
     }
-    const prev = h('div.row', { style: { justifyContent: 'center', minHeight: '0' } });
+    const prev = h('div.row', { style: { justifyContent: 'center', flex: 'none' } });
     const showPreview = (c) => {
       clear(prev);
       if (opts.preview === 'upgrade') {
