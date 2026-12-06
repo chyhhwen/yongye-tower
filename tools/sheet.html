@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>sprite sheet</title>
+<style>
+  body { margin: 0; background: #3a4466; color: #fff; font: 12px monospace; }
+  #wrap { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; }
+  figure { margin: 0; background: #262b44; padding: 4px; text-align: center; }
+  img { image-rendering: pixelated; display: block; }
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<script type="module">
+  import { SPRITE_IDS, spriteURL, spriteSize } from '../js/gfx/sprites.js';
+  import { ICON_IDS, iconURL } from '../js/gfx/icons.js';
+  import { BG_NAMES, bgURL } from '../js/gfx/bg.js';
+  const Q = new URLSearchParams(location.search);
+  if (Q.get('bg')) {
+    const wrap = document.getElementById('wrap');
+    for (const n of BG_NAMES) { const f = document.createElement('figure'); const img = new Image(); img.src = bgURL(n); img.width = 640; img.height = 360; f.appendChild(img); const cap = document.createElement('figcaption'); cap.textContent = n; f.appendChild(cap); wrap.appendChild(f); }
+    throw 0;
+  }
+  if (Q.get('icons')) {
+    const wrap = document.getElementById('wrap');
+    const ramps = (Q.get('ramps') || 'grey,red,blue,yellow').split(',');
+    for (const id of ICON_IDS) {
+      const f = document.createElement('figure');
+      for (const r of ramps) { const img = new Image(); img.src = iconURL(id + ':' + r); img.width = 18 * 3; img.height = 18 * 3; img.style.display = 'inline-block'; f.appendChild(img); }
+      const cap = document.createElement('figcaption'); cap.textContent = id; f.appendChild(cap);
+      wrap.appendChild(f);
+    }
+    throw 0;
+  }
+  const S = +(new URLSearchParams(location.search).get('s') || 3);
+  const only = new URLSearchParams(location.search).get('only');
+  const wrap = document.getElementById('wrap');
+  const ids = only ? only.split(',') : [...SPRITE_IDS, '@shadow'];
+  for (const id of ids) {
+    const f = document.createElement('figure');
+    const img = new Image();
+    img.src = spriteURL(id, 'knight');
+    const sz = spriteSize(id, 'knight');
+    img.width = sz.w * S; img.height = sz.h * S;
+    f.appendChild(img);
+    const cap = document.createElement('figcaption');
+    cap.textContent = id;
+    f.appendChild(cap);
+    wrap.appendChild(f);
+  }
+  document.title = 'ready';
+</script>
+</body>
+</html>

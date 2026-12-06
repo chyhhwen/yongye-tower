@@ -1,0 +1,10 @@
+{
+  "name": "yongye-tower",
+  "private": true,
+  "type": "module",
+  "description": "永夜之塔 — 卡牌構築 Roguelite RPG（純前端，可直接部署到 GitHub Pages）",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "sim": "node tools/sim.mjs 30 0"
+  }
+}
